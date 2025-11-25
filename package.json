@@ -1,0 +1,43 @@
+{
+    "name": "case-converter",
+    "displayName": "Case Converter",
+    "description": "Cycles text through different case styles automatically",
+    "version": "1.0.0",
+    "engines": {
+      "vscode": "^1.60.0"
+    },
+    "categories": [
+      "Formatters"
+    ],
+    "activationEvents": [
+      "onCommand:case-converter.convertCase"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+      "commands": [
+        {
+          "command": "case-converter.convertCase",
+          "title": "Convert Case",
+          "category": "Text Editing"
+        }
+      ],
+      "keybindings": [
+        {
+          "command": "case-converter.convertCase",
+          "key": "ctrl+shift+c",
+          "mac": "cmd+shift+c",
+          "when": "editorTextFocus"
+        }
+      ]
+    },
+    "scripts": {
+      "vscode:prepublish": "npm run compile",
+      "compile": "tsc -p ./",
+      "watch": "tsc -watch -p ./"
+    },
+    "devDependencies": {
+      "@types/vscode": "^1.60.0",
+      "@types/node": "16.x",
+      "typescript": "^4.9.4"
+    }
+  }
